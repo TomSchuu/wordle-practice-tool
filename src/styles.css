@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+:root {
+  --bright-blue: oklch(51.01% 0.274 263.83);
+  --electric-violet: oklch(53.18% 0.28 296.97);
+  --french-violet: oklch(47.66% 0.246 305.88);
+  --vivid-pink: oklch(69.02% 0.277 332.77);
+  --hot-red: oklch(61.42% 0.238 15.34);
+  --orange-red: oklch(63.32% 0.24 31.68);
+  --success-green: oklch(0.627 0.194 149.214);
+  --success-green-hover: oklch(0.527 0.154 150.069);
+  --secondary-orange: oklch(0.75 0.183 55.934);
+  --dark-grey: oklch(0.205 0 0);
+  --light-grey: oklch(0.3 0 0);
+
+  --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+    180deg,
+    var(--orange-red) 0%,
+    var(--vivid-pink) 50%,
+    var(--electric-violet) 100%
+  );
+
+  --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+    90deg,
+    var(--orange-red) 0%,
+    var(--vivid-pink) 50%,
+    var(--electric-violet) 100%
+  );
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ffffff;
+  overflow: hidden;
+}
+
+[data-amplify-authenticator] {
+  height: 100%;
+  background-color: var(--light-grey);
+  --amplify-components-authenticator-router-border-width: 0;
+  --amplify-components-authenticator-form-padding: 15px 20px 15px;
+  --amplify-components-button-primary-background-color: var(--success-green);
+  --amplify-components-tabs-item-active-border-color: var(--success-green);
+  --amplify-components-tabs-item-color: white;
+  --amplify-components-tabs-item-active-color: var(--success-green);
+  --amplify-components-button-link-color: white;
+  --amplify-components-input-border-color: white;
+  --amplify-components-input-color: white;
+  --amplify-components-input-focus-border-color: var(--success-green);
+  --amplify-components-field-label-color: white;
+  --amplify-components-button-link-active-background-color: var(--dark-grey);
+  --amplify-components-button-link-hover-background-color: var(--dark-grey);
+  --amplify-components-button-primary-hover-background-color: var(--success-green-hover);
+}
+
+[data-amplify-router] {
+  background-color: var(--dark-grey) !important;
+  border-radius: 0 0 15px 15px;
+}

@@ -1,0 +1,23 @@
+.flip {
+  animation: flip 500ms ease forwards;
+}
+
+.error {
+  border: 2px solid rgb(194, 0, 0);
+}
+
+@keyframes flip {
+  0% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    background-color: white;
+    transform: scaleY(0);
+  }
+
+  100% {
+    background-color: var(--flip-end-color, white);
+    transform: scaleY(1);
+  }
+}

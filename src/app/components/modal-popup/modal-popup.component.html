@@ -1,0 +1,118 @@
+<div
+  *ngIf="modalPopupService.isModalOpen()"
+  class="fixed inset-0 z-[999] grid h-screen w-screen place-items-center bg-(--modal-background) backdrop-blur-sm transition-opacity duration-300">
+  <div
+    class="relative m-4 p-4 w-2/5 min-w-[90%] md:min-w-[50%] xl:min-w-[25%] 2xl:min-w-[15%] min-h-[350px] rounded-lg bg-neutral-900 shadow-sm flex flex-col">
+    <div class="flex shrink-0 items-center justify-between pb-4 text-xl font-medium text-white">
+      Thanks for playing Today!
+      <div class="tabs-container">
+        <button
+          class="tab-button"
+          [ngClass]="{ active: !showHistory }"
+          (click)="toggleHistory(false)">
+          Play
+        </button>
+        <button
+          class="tab-button"
+          [ngClass]="{ active: showHistory }"
+          (click)="toggleHistory(true)">
+          History
+        </button>
+      </div>
+    </div>
+    <div class="relative border-t border-slate-200 py-4 leading-normal text-white font-light">
+      <form (ngSubmit)="showHistory ? getHistory() : play()">
+        <input
+          [ngClass]="error()"
+          type="text"
+          class="w-full p-2 border rounded-md text-white bg-transparent"
+          placeholder="Name..."
+          [(ngModel)]="name"
+          name="name" />
+      </form>
+    </div>
+
+    <div
+      *ngIf="!showHistory"
+      class="relative border-t border-slate-200 py-4 leading-normal text-white font-light">
+      <div *ngIf="modalPopupService.attemps() > 0">
+        <p *ngFor="let row of modalPopupService.imageRepresentation()">{{ row }}</p>
+        <p class="text-1xl font-semibold">The word was: {{ modalPopupService.word() }}</p>
+      </div>
+      Welcome! Please enter your name to start playing!
+    </div>
+    <div
+      *ngIf="showHistory"
+      class="relative border-t border-slate-200 py-4 leading-normal text-white font-light">
+      <div
+        class="relative flex flex-col w-full h-full max-h-[250px] overflow-scroll text-white bg-neutral-800 shadow-md rounded-lg bg-clip-border">
+        <table class="w-full text-left table-auto min-w-max text-white">
+          <thead>
+            <tr class="text-white border-b border-orange-400 bg-neutral-900">
+              <th class="p-4">
+                <p class="text-sm leading-none font-normal">Guesses</p>
+              </th>
+              <th class="p-4">
+                <p class="text-sm leading-none font-normal">Date</p>
+              </th>
+              <th class="p-4">
+                <p class="text-sm leading-none font-normal">Player</p>
+              </th>
+              <th class="p-4">
+                <p class="text-sm leading-none font-normal">Word</p>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of history$ | async" class="hover:bg-black">
+              <td class="p-4">
+                <p class="text-sm font-bold">{{ row.guesses }}</p>
+              </td>
+              <td class="p-4">
+                <p class="text-sm">{{ row.playDate | date : 'EEEE, MMMM d' }}</p>
+              </td>
+              <td class="p-4">
+                <p class="text-sm">{{ row.player }}</p>
+              </td>
+              <td class="p-4">
+                <p class="text-sm">{{ row.word }}</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="flex shrink-0 flex-wrap items-center pt-4 justify-end">
+      <div *ngIf="gameSaved()">
+        <p class="text-sm font-light text-white">Saved!</p>
+      </div>
+      <div *ngIf="!showHistory">
+        <button
+          class="rounded-md bg-green-600 py-2 px-4 border border-transparent text-center text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ml-2"
+          type="button"
+          [disabled]="!modalPopupService.save()"
+          (click)="saveGame()">
+          Save
+        </button>
+        <button
+          class="rounded-md bg-green-600 py-2 px-4 border border-transparent text-center text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ml-2"
+          type="button"
+          (click)="play()">
+          Play
+        </button>
+      </div>
+      <button
+        *ngIf="showHistory"
+        class="rounded-md bg-orange-600 py-2 px-4 border border-transparent text-center text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-orange-700 focus:shadow-none active:bg-orange-700 hover:bg-orange-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ml-2"
+        type="button"
+        (click)="getHistory()">
+        Get History
+      </button>
+    </div>
+    <div class="mt-auto">
+      <button (click)="signOut()" class="text-white hover:cursor-pointer hover:text-neutral-300">
+        Sign Out
+      </button>
+    </div>
+  </div>
+</div>

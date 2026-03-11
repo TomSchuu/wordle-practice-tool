@@ -1,0 +1,6 @@
+<div
+  class="md:h-20 md:w-20 h-16 w-16 border-black border-2 grid place-items-center rounded shadow-md"
+  [ngClass]="[flip(), error()]"
+  [ngStyle]="{ 'animationDelay': getAnimationDelay(), '--flip-end-color': color() }">
+  <p class="text-4xl font-bold">{{ letter() }}</p>
+</div>

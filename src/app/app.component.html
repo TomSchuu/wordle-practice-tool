@@ -1,0 +1,20 @@
+<amplify-authenticator>
+  <ng-template amplifySlot="authenticated" let-user="user" let-signOut="signOut">
+    <div class="background-blur"></div>
+    <div class="content mt-4">
+      <header class="w-full flex items-center flex-col">
+        <h1>{{ title | date : 'EEEE, MMMM d' }}</h1>
+        <p class="p-2">Infinite Wordle Practice Tool</p>
+      </header>
+      <main class="main">
+        <app-gameboard />
+      </main>
+      <footer class="w-full flex items-center flex-col">
+        <p>&copy;2025 Tom Schuster</p>
+      </footer>
+    </div>
+    <app-modal-popup [signOut]="signOut" [user]="user.signInDetails.loginId" />
+
+    <router-outlet />
+  </ng-template>
+</amplify-authenticator>

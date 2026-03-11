@@ -1,0 +1,7 @@
+<div class="flex flex-row gap-1.5 p-0.5">
+  <app-tile
+    *ngFor="let tile of combined(); let i = index"
+    [letter]="tile.letter"
+    [result]="tile.result"
+    [index]="i"></app-tile>
+</div>
